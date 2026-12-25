@@ -126,7 +126,7 @@ password**, ou delete e recrie o usuário.
 ## 🖼️ Trocar / adicionar assets
 
 - **Fotos pessoais do mural:** substitua os arquivos em `public/assets/photos/`
-  (`lembranca-01.jpeg` … `lembranca-11.jpeg`). As posições dos fios e das fotos
+  (`lembranca-01.jpeg` … `lembranca-24.jpeg`). As posições dos fios e das fotos
   (medidas do Figma) ficam em `src/config/media.ts`.
 - **Foto da janela do bosque:** `public/assets/photos/rob-jardim-lua.jpg`.
 - **Paisagem (seção final e poster do hero):**

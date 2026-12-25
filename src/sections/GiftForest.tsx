@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { Search, MapPin } from "lucide-react";
 import { GIFTS } from "@/config/content";
 import { CATEGORIES } from "@/data/products";
@@ -49,6 +49,37 @@ export function GiftForest() {
     setPage(1);
   };
 
+  // Abas no celular: bordas esmaecidas indicam que há mais para os lados.
+  const tabsRef = useRef<HTMLDivElement | null>(null);
+  const [tabsEdge, setTabsEdge] = useState({ start: true, end: true });
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const update = () => {
+      const start = el.scrollLeft <= 4;
+      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      setTabsEdge((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  // Ao trocar de categoria, a aba escolhida vem para o meio da linha.
+  useEffect(() => {
+    const el = tabsRef.current;
+    const active = el?.querySelector<HTMLElement>("[data-active]");
+    if (!el || !active || el.scrollWidth <= el.clientWidth) return;
+    el.scrollTo({
+      left: active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [cat]);
+  const tabsMask = `linear-gradient(to right, ${tabsEdge.start ? "#000" : "transparent"} 0, #000 44px, #000 calc(100% - 64px), ${tabsEdge.end ? "#000" : "transparent"} 100%)`;
+
   return (
     <section id="desejos" className="relative border-t border-[var(--border)] bg-[#07150ede] py-24">
       <div className="mx-auto max-w-world px-10">
@@ -66,15 +97,25 @@ export function GiftForest() {
 
         {/* Toolbar: abas + busca */}
         <div className="mt-8 flex flex-col gap-4 border-y border-[var(--border)] py-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2">
+          {/* No celular: uma linha só, que rola para o lado. As bordas esmaecem
+              enquanto houver mais abas escondidas. No desktop, quebra em linhas. */}
+          <div
+            ref={tabsRef}
+            className="no-scrollbar -mx-10 flex gap-2 overflow-x-auto px-10 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
+            style={{
+              WebkitMaskImage: tabsMask,
+              maskImage: tabsMask,
+            }}
+          >
             {CATEGORIES.map((c) => {
               const active = cat === c.id;
               const n = counts[c.id] ?? 0;
               return (
                 <button
                   key={c.id}
+                  data-active={active || undefined}
                   onClick={() => changeCat(c.id)}
-                  className={`flex items-center gap-2 rounded-token px-3 py-2.5 text-[11px] transition-colors ${
+                  className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-token px-3 py-2.5 text-[11px] transition-colors ${
                     active
                       ? "border border-rose-22 bg-rose-8 text-primary"
                       : "text-muted-foreground hover:text-foreground"

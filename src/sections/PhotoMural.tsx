@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { X } from "lucide-react";
-import { GALLERY, MURAL_DESKTOP, MURAL_MOBILE, MURAL_WIDE } from "@/config/media";
+import { GALLERY, GALLERY_FOCUS, MURAL_DESKTOP, MURAL_MOBILE, MURAL_WIDE } from "@/config/media";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useMotionPrefs } from "@/components/MotionProvider";
 
@@ -135,6 +135,7 @@ export function PhotoMural() {
                       alt={`Momento da Rob ${i + 1}`}
                       loading="lazy"
                       className="h-full w-full object-cover"
+                      style={{ objectPosition: GALLERY_FOCUS[i + 1] ?? "50% 50%" }}
                     />
                   </span>
                 </button>
