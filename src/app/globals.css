@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-lora: "Lora";
+  --font-dm-sans: "DM Sans";
+  --font-inter: "Inter";
+
+  /* Tokens do Figma (espelhados para uso em CSS puro) */
+  --background: #07150e;
+  --foreground: #f3eee4;
+  --primary: #f3c6d5;
+  --primary-foreground: #382030;
+  --secondary: #122118;
+  --card: #14231b;
+  --muted-foreground: #a0a79b;
+  --moss: #8fbc8a;
+  --gold: #fbc865;
+  --paper: #ede0c8;
+  --border: rgba(179, 195, 181, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Rótulos em caixa alta no estilo HUD do Minecraft */
+.eyebrow {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+.label-mono {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+/* Ponto "vivo" pulsante (status disponível / HUD) */
+.live-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--moss);
+  box-shadow: 0 0 9px 0 rgba(143, 188, 138, 0.65);
+}
+
+/* Linha de progresso da jornada (topo) */
+.journey-progress {
+  background: linear-gradient(90deg, var(--moss), var(--primary), var(--gold));
+}
+
+/* Scrollbar temática */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #04100a;
+}
+::-webkit-scrollbar-thumb {
+  background: #244033;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f5342;
+}
+
+/* Bolo de aniversário: chama tremulando */
+.cake-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cake-flicker 0.9s ease-in-out infinite;
+}
+@keyframes cake-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(-2deg); }
+  30% { transform: scale(0.92, 1.1) rotate(3deg); }
+  60% { transform: scale(1.06, 0.94) rotate(-4deg); }
+  80% { transform: scale(0.96, 1.05) rotate(2deg); }
+}
+
+/* Reduz movimento quando o usuário pede */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Quando a pessoa pausa as animações pelo botão do HUD */
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* Textura sutil de "pixels" (estética de blocos) */
+.pixel-grid {
+  background-image: linear-gradient(rgba(179, 195, 181, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(179, 195, 181, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.text-shadow-hero {
+  text-shadow: 0px 4px 22px #010803c7;
+}
